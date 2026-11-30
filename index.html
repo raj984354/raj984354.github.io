@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prathipraj T, AI and language</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@500;700;800;900&family=Hind+Madurai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, proud, professional: a Tamil linguist who trains AI
+   IDEA the kolam: dots joined by one careful line, like data joined by judgement
+   PICTURE a large rice-flour kolam drawn live on a kaavi-red threshold
+   COLOUR kaavi red floor, rice white, turmeric accent, deep ink; night is the same floor after dusk
+   TYPE Catamaran (Tamil and Latin, display) + Hind Madurai (text)
+   LAYOUT laptop: name left, kolam fills the right of the band, review card overlaps below; phone: name, kolam, card */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a0906);--ink:light-dark(#2a0f0a,#f7ece6);--soft:light-dark(#6e4a40,#cfb2a8);--kaavi:light-dark(#9a2a1a,#5a160c);--kaavi2:light-dark(#7d1f12,#3f0e07);--rice:#fffaf2;--tur:light-dark(#e8a400,#ffc93a);--panel:light-dark(#ffffff,#260e09);--tint:light-dark(#fbefe9,#2c110b);--line:light-dark(#ecd3c9,#4a2117);--acc:light-dark(#9a2a1a,#ffc93a);--icn:light-dark(#9a2a1a,#fffaf2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hind Madurai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Catamaran",system-ui,sans-serif;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:900}
+h3{font-size:20px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5.5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--kaavi2);color:var(--rice)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;padding:10px max(5vw,16px)}
+nav b{font:900 20px "Catamaran";margin-right:auto;display:flex;align-items:center;gap:10px}
+nav b svg{width:26px;height:26px}
+nav a{text-decoration:none;font-size:15px;padding:8px 0;opacity:.88}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-decoration-color:var(--tur);text-decoration-thickness:2px;text-underline-offset:5px}
+/* hero */
+.hero{background:var(--kaavi);color:var(--rice);padding-bottom:0;position:relative}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 40px;align-items:center}
+.hero h1{font-size:clamp(52px,8.4vw,104px);font-weight:900;line-height:.95}
+.hero h1 small{display:block;font-size:clamp(20px,2.4vw,28px);font-weight:700;color:var(--tur);margin-top:14px;letter-spacing:0}
+.ta{font-family:"Catamaran","Hind Madurai",sans-serif}
+.lead{font-size:18px;max-width:31em;margin-top:18px;color:#f6dcd3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--rice);color:var(--rice)}
+.btn.p{background:var(--tur);border-color:var(--tur);color:#2a0f0a}
+.btn:hover,.btn:focus-visible{outline:3px solid #fffaf288;outline-offset:2px}
+.fig{position:relative;min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kl{fill:none;stroke:var(--rice);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kl.t{stroke:var(--tur)}
+.kd{fill:var(--rice)}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.6s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid #fffaf244}
+.fact{padding:14px 16px 26px 0}
+.fact strong{display:block;font:900 26px/1.1 "Catamaran";white-space:nowrap}
+.fact span{font-size:14px;color:#f1cfc4}
+/* review card */
+.sheet{position:relative;background:var(--panel);color:var(--ink);border-radius:18px 18px 0 0;padding:clamp(18px,3vw,32px);border:1px solid var(--line);border-bottom:0}
+.sh-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline;margin-bottom:16px}
+.sh-head h3{font-size:22px}
+.sh-head small{color:var(--soft);font-size:14px}
+.prompt{background:var(--tint);border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;border-left:5px solid var(--tur)}
+.lbl{font-size:13px;font-weight:600;color:var(--soft);white-space:nowrap;padding-top:3px}
+.prompt .ta{font-size:19px;font-weight:700}
+.en{color:var(--soft);font-size:15px}
+.resp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.r{border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.r.win{border:2px solid var(--acc);background:var(--tint)}
+.r header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.r header b{font:800 17px "Catamaran"}
+.tag{font-size:13px;font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap;background:var(--tint);border:1px solid var(--line)}
+.win .tag{background:var(--kaavi);color:var(--rice);border-color:var(--kaavi)}
+.r .ta{font-size:17px;font-weight:600}
+.scores{display:grid;gap:6px;margin-top:auto}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:14px}
+.track{height:9px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--soft);border-radius:99px;width:var(--w);transition:width 1s ease}
+.win .fill{background:var(--tur)}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.flag{font-size:14px;color:var(--acc);font-weight:600}
+.why{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:16px}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px;align-items:start}
+.about p{max-width:62ch}
+.about p+p{margin-top:14px}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
+.grp{font-size:22px;margin:34px 0 0;color:var(--soft)}
+.svc.s5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1180px){.svc.s5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.soft2{color:var(--soft);margin-top:10px;max-width:62ch}
+.pjs{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:18px;margin-top:26px}
+.pj{border:2px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pj.wide{grid-column:span 2}
+@media(max-width:640px){.pj.wide{grid-column:auto}}
+.pj.hl{border-color:var(--acc);background:var(--tint)}
+.pj.hl h3{font-size:24px}
+.pj .who{font-size:13px;font-weight:600;color:var(--acc)}
+.pj p{font-size:15px;color:var(--soft)}
+.pj .chips{margin-top:auto;padding-top:6px}
+.pj .chips span{border-color:var(--line)}
+@media(max-width:1000px){.pjs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pjs{grid-template-columns:minmax(0,1fr)}}
+.sv{background:var(--tint);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.sv svg{width:64px;height:64px;margin-bottom:4px}
+.sv svg .kl{stroke:var(--icn);stroke-width:2.4}
+.sv svg .kl.t{stroke:var(--tur)}
+.sv svg .kd{fill:var(--icn)}
+.sv p{font-size:15px;color:var(--soft)}
+.sv ul{margin:4px 0 0;padding-left:18px;font-size:15px}
+.sv li{margin-bottom:2px}
+.k2{background:var(--kaavi);color:var(--rice)}
+.k2 .soft{color:#f1cfc4}
+.tl{list-style:none;margin:32px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;background:var(--rice);opacity:.55;border-radius:2px}
+.tl li{position:relative;display:grid;grid-template-columns:11.5em minmax(0,1fr);gap:4px 28px;padding:0 0 30px 46px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border:3px solid var(--rice);border-radius:5px;transform:rotate(45deg);background:var(--kaavi)}
+.tl li.now::before{background:var(--tur);border-color:var(--tur)}
+.when{font-weight:600;color:var(--tur);font-size:15px;white-space:nowrap;padding-top:2px}
+.tl h3 span{font-weight:600;color:#f1cfc4;font-family:"Hind Madurai"}
+.tl p{margin-top:6px;max-width:70ch;color:#fbe8e1}
+.tl .via{font-size:15px;color:#f1cfc4}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chips span{font-size:13px;border:1px solid #fffaf266;border-radius:99px;padding:3px 12px}
+.lang{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.lg{border:2px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.lg .big{font:900 40px/1.1 "Catamaran";color:var(--acc)}
+.lg p{font-size:15px;color:var(--soft)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.edu div{background:var(--tint);border-radius:16px;padding:18px 22px}
+.edu b{display:block;font:800 21px "Catamaran"}
+.edu span{color:var(--soft);font-size:15px}
+.contact{background:var(--kaavi2);color:var(--rice);position:relative;overflow:hidden}
+.contact .two{align-items:center}
+.contact p{color:#f1cfc4;margin-top:12px;max-width:44ch}
+.cl{display:grid;gap:12px}
+.cl div{display:grid;grid-template-columns:6em minmax(0,1fr) auto;gap:12px;align-items:center;border-bottom:1px solid #fffaf233;padding-bottom:12px}
+.cl span{color:#f1cfc4;font-size:14px}
+.cl a,.cl code{font:600 17px "Hind Madurai";overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 16px;border-radius:99px;border:1px solid #fffaf288;background:transparent;color:var(--rice);font:600 14px "Hind Madurai";cursor:pointer}
+.copy:hover,.copy:focus-visible{background:#fffaf21a;outline:2px solid var(--tur);outline-offset:1px}
+footer{background:var(--kaavi2);color:#f1cfc4;font-size:14px;border-top:1px solid #fffaf222;padding:20px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:1000px){.svc,.svc.s5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hgrid,.two{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.lang{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.resp,.svc,.svc.s5,.edu{grid-template-columns:minmax(0,1fr)}.tl li{grid-template-columns:minmax(0,1fr)}.cl div{grid-template-columns:minmax(0,1fr) auto}.cl span{grid-column:1/-1}.fig{min-height:290px}nav a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <b><svg viewBox="-12 -12 24 24" aria-hidden="true"><rect x="-7" y="-7" width="14" height="14" rx="4" transform="rotate(45)" fill="none" stroke="currentColor" stroke-width="2.2"/><circle r="2.2" fill="#ffc93a"/></svg>Prathipraj T</b>
+  <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#languages">Languages</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="hgrid">
+      <div>
+        <h1>Prathipraj T<small>AI data trainer · Tamil linguist · Translator</small></h1>
+        <p class="lead">Like a kolam joins every dot with one careful line, I connect language and AI. I write prompts, rate model answers, check facts, and make sure Tamil and English output keeps its meaning and its tone.</p>
+        <div class="cta">
+          <a class="btn p" href="#contact">Work with me</a>
+          <a class="btn" href="mailto:raj984354@gmail.com?subject=Resume%20request">Request resume</a>
+          <a class="btn" href="https://www.linkedin.com/in/prathipraj-t-26139b209">LinkedIn</a>
+        </div>
+      </div>
+      <div class="fig" aria-hidden="true"><svg id="kolam"></svg></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><strong>Since 2023</strong><span>AI training and translation</span></div>
+      <div class="fact"><strong>9</strong><span>Companies and clients</span></div>
+      <div class="fact"><strong class="ta">தமிழ் · EN</strong><span>Native · Fluent (C1)</span></div>
+      <div class="fact"><strong>300+</strong><span>Annotators given feedback, 11 Indic languages</span></div>
+    </div>
+
+    <article class="sheet" aria-label="Sample evaluation task">
+      <div class="sh-head"><h3>How I review an AI answer</h3><small>Response comparison · Tamil</small></div>
+      <div class="prompt">
+        <span class="lbl">Prompt</span>
+        <div><p class="ta">மழைக்காலத்தில் வீட்டுத் தோட்டத்தை எப்படிப் பராமரிப்பது?</p><p class="en">How should I care for a home garden in the rainy season?</p></div>
+      </div>
+      <div class="resp">
+        <section class="r">
+          <header><b>Response A</b><span class="tag">Not preferred</span></header>
+          <p class="ta">செடிகளுக்குத் தினமும் தண்ணீர் ஊற்றுங்கள்.</p>
+          <p class="en">Water the plants every day.</p>
+          <p class="flag">Flag: unhelpful advice. Daily watering in heavy rain causes waterlogging.</p>
+          <div class="scores" id="sa"></div>
+        </section>
+        <section class="r win">
+          <header><b>Response B</b><span class="tag">Preferred</span></header>
+          <p class="ta">நீர் தேங்காமல் இருக்க வடிகால் அமைத்து, மண் காய்ந்த பின்பே தண்ணீர் ஊற்றுங்கள்.</p>
+          <p class="en">Make drainage so water does not collect, and water only after the soil dries.</p>
+          <div class="scores" id="sb"></div>
+        </section>
+      </div>
+      <div class="why"><span class="lbl">Rationale</span><p>B is correct for the season, practical, and reads as natural Tamil. A follows the prompt but gives advice that could harm the plants.</p></div>
+      <p class="note">A sample task written for this page to show my review method. It is not client data.</p>
+    </article>
+  </div>
+</header>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <h2>A linguist's ear for AI work</h2>
+    <div class="about">
+      <p>Since 2023 I have trained and audited AI models with Mercor, Invisible Technologies, Alignerr, Krutrim and annotation vendors on Outlier and Remotasks. My work covers RLHF, supervised fine-tuning, AI safety, quality auditing, transcription QC and Tamil speech data.</p>
+      <p>As a native Tamil speaker with fluent English, I catch what word-for-word checks miss: the wrong register, unnatural phrasing, and meaning that shifts in translation. My MCA and mathematics degree help with reasoning tasks and structured data work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services" style="padding-top:0">
+  <div class="wrap">
+    <h2>AI, language and data services</h2>
+    <h3 class="grp">Language services</h3>
+    <div class="svc s5" id="svc1"></div>
+    <h3 class="grp">AI and data services</h3>
+    <div class="svc" id="svc2"></div>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2>Selected AI projects</h2>
+    <p class="soft2">Real work from my contracts. Project code names and client data are kept private.</p>
+    <div class="pjs" style="--c:3"><div class="pj wide hl"><span class="who">Mercor · final delivery auditor</span><h3>Last check before data reaches the client</h3><p>Final-stage audits of AI training data across prompt writing, RLHF and SFT. Checked annotator and reviewer work against project quality standards, documented areas of improvement, and gave feedback to 300+ annotators across 11 Indic languages.</p><div class="chips"><span>Final delivery QA</span><span>Audits</span><span>Annotator feedback</span><span>11 Indic languages</span></div></div><div class="pj"><span class="who">Mercor</span><h3>Five parallel Tamil roles</h3><p>Worked at the same time as Safety SFT reviewer, Safety RLHF reviewer, Safety annotator, Prompt-writing reviewer and RLHF reviewer for Tamil.</p><div class="chips"><span>Safety</span><span>SFT</span><span>RLHF</span><span>Review</span></div></div><div class="pj wide"><span class="who">Safety RLHF project</span><h3>Safety prompt writing in Tamil</h3><p>Wrote final user turns and annotated model responses for safety RLHF, including image-grounded Tamil tasks. Kept one master guide of the project rules.</p><div class="chips"><span>Safety prompts</span><span>Multimodal</span><span>Guidelines</span></div></div><div class="pj"><span class="who">Invisible</span><h3>Factuality campaign</h3><p>Checked prompt validity, graded responses against core expectations, and applied a 4-label scoring system.</p><div class="chips"><span>Factuality</span><span>Grading</span><span>Rubrics</span></div></div><div class="pj"><span class="who">CrowdGen (Appen)</span><h3>Multilingual enterprise evaluation</h3><p>Wrote rubrics and rated translation accuracy and cultural relevance in a project spanning Tamil, Japanese, Korean, Hindi, Darija, Greek and Slovak.</p><div class="chips"><span>Rubric writing</span><span>Translation QA</span><span>Cultural fit</span></div></div><div class="pj"><span class="who">AI evaluation</span><h3>Tone and flattery checks</h3><p>Flagged inappropriate emotional tone in model answers, such as praise that reinforces flawed reasoning.</p><div class="chips"><span>Tone</span><span>Model behaviour</span></div></div><div class="pj"><span class="who">Krutrim</span><h3>Tamil TTS scripts</h3><p>Wrote natural, varied Tamil sentences used to train text-to-speech voice models.</p><div class="chips"><span>TTS</span><span>Script writing</span><span>Tamil</span></div></div></div>
+  </div>
+</section>
+
+<section class="band k2" id="work">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="soft" style="margin-top:10px;max-width:62ch">Most of these are freelance contracts, so several ran at the same time.</p>
+    <ol class="tl">
+      <li class="now"><span class="when">Jul 2026 – Nov 2026</span><div><h3>Mercor <span>· Final delivery auditor (generalist AI quality auditor) and AI safety annotator</span></h3><p>As the final delivery auditor, ran the last quality check before data went to the client and gave feedback to 300+ annotators across 11 Indic languages. Audited multilingual AI responses across prompt writing, RLHF and SFT phases for factual accuracy, safety, instruction following and language quality. Reviewed annotator and reviewer work against project standards, documented areas of improvement and ran final-stage quality checks. Flagged unsafe content and policy violations as a safety annotator.</p><div class="chips"><span>Quality auditing</span><span>AI safety</span><span>RLHF</span><span>SFT</span></div></div></li>
+      <li class="now"><span class="when">Sep 2024 – Nov 2026</span><div><h3>Invisible Technologies <span>· AI data trainer and content moderator (Tamil)</span></h3><p>Tamil and English projects in transcription QC, RLHF and prompt writing. Rated and ranked responses for factuality, fluency, instruction following and tone, fact-checked claims for hallucinations, wrote reference responses for fine-tuning, and moderated Tamil content for safety and cultural fit.</p><p class="via">Also Quality Analyst, Apr 2025 – Apr 2026: QA audits, sampling and peer review, and checks on transliterations, transcriptions and translations, with QA reports.</p><div class="chips"><span>Transcription QC</span><span>RLHF</span><span>Fact-checking</span><span>Moderation</span><span>QA</span></div></div></li>
+      <li><span class="when">Feb 2025 – Jun 2026</span><div><h3>Alignerr <span>· Data annotator</span></h3><p>Annotated multilingual data for AI training, including Tamil–English translation tasks, and reviewed AI-generated Tamil for accuracy, naturalness and cultural fit.</p></div></li>
+      <li><span class="when">Sep 2025 – Dec 2025</span><div><h3>Pramanya Strategy <span>· Project coordinator and QA · Chennai</span></h3><p>Coordinated vendors and field teams for large-scale data collection. Ran QA and data validation, trained teams, kept work to SOPs and improved the process. Managed political content data operations, tracked in Excel, Word and Google Sheets.</p><div class="chips"><span>Coordination</span><span>QA</span><span>Excel</span></div></div></li>
+      <li><span class="when">Apr 2025 – Jul 2025</span><div><h3>Krutrim <span>· Linguist, Tamil · Bengaluru</span></h3><p>Wrote Tamil scripts for text-to-speech data, annotated large Tamil datasets, and evaluated AI transcriptions, translations and text for grammar, fluency and cultural accuracy. Gave the engineering team feedback on Tamil grammar, idioms and context.</p><div class="chips"><span>Tamil TTS</span><span>Annotation</span><span>Linguistic review</span></div></div></li>
+      <li><span class="when">Apr 2023 – Jun 2025</span><div><h3>Earlier AI training <span>· MLG International, Soul AI, LXT, AI Circle</span></h3><p>Tamil–English translation, sentiment analysis and conversational AI tasks, plus prompt writing and response evaluation to test LLM reasoning and instruction following.</p><p class="via">MLG International, Soul AI and LXT are third-party vendors working through Outlier and Remotasks. AI Circle was a part-time founding associate role.</p></div></li>
+      <li class="now"><span class="when">Feb 2023 – Present</span><div><h3>Freelance translator <span>· Tamil–English</span></h3><p>Translation across insurance, politics, maths and science, with consistent domain terminology. Review and proofreading for grammar, accuracy and cultural fit.</p><div class="chips"><span>Translation</span><span>Terminology</span><span>Proofreading</span></div></div></li>
+      <li class="now"><span class="when">Freelance</span><div><h3>Freelance subtitler <span>· English → Tamil</span></h3><p>Subtitle translation for films, OTT, YouTube and short videos. Tamil transcription, subtitle QC and review, working in SRT files and client tools.</p><div class="chips"><span>Subtitling</span><span>SRT</span><span>Transcription</span><span>Subtitle QC</span></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="languages">
+  <div class="wrap">
+    <h2>Languages and education</h2>
+    <div class="lang">
+      <div class="lg"><span class="big ta">தமிழ்</span><b>Tamil · native</b><p>Evaluation, annotation, transcription, TTS scripts and subtitles.</p></div>
+      <div class="lg"><span class="big">English</span><b>English · fluent (C1)</b><p>Prompt writing, rationales, fact-checking and quality audits.</p></div>
+      <div class="lg"><span class="big ta">அ ⇄ A</span><b>Translation</b><p>Meaning and tone kept intact across technical and everyday content.</p></div>
+    </div>
+    <div class="edu">
+      <div><b>MCA, Information Technology</b><span>Roever College of Engineering and Technology · 2021 – 2023</span></div>
+      <div><b>B.Sc. Mathematics</b><span>Arignar Anna Govt. Arts College, Attur (Periyar University) · 2018 – 2021</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap two">
+    <div>
+      <h2>Open to remote AI, language and data work</h2>
+      <p>AI training, evaluation and safety contracts, Tamil linguist roles, Tamil translation, subtitling and content writing, and data analysis, data entry and project coordination work.</p>
+    </div>
+    <div class="cl">
+      <div><span>Email</span><code id="em">raj984354@gmail.com</code><button class="copy" data-c="em" type="button">Copy</button></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/prathipraj-t-26139b209" id="li">linkedin.com/in/prathipraj-t-26139b209</a><button class="copy" data-c="li" type="button">Copy</button></div>
+      <div><span>Resume</span><code>Available on request by email</code><span></span></div>
+      <div><span>Location</span><code>Cuddalore, Tamil Nadu, India</code><span></span></div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Prathipraj T · AI data trainer and Tamil linguist</span><span class="ta">வணக்கம் · Thank you for visiting</span></div></footer>
+
+<script>
+{
+  const NS='http://www.w3.org/2000/svg';
+  /* hero kolam: a pulli kolam on a diamond of dots */
+  const s=document.getElementById('kolam');
+  const kolam=(W,H,anim)=>{
+    const R=4,g=Math.max(18,Math.min(W/(2*R+2.4),H/(2*R+2.4)));
+    const cx=W/2,cy=H/2;let out='',d=0;
+    const cls=anim?' draw':'';
+    for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){
+      if(Math.abs(i)+Math.abs(j)>R)continue;
+      const x=cx+i*g,y=cy+j*g,e=(i+j)%2===0,ring=Math.abs(i)+Math.abs(j);
+      const dl=(ring*0.18).toFixed(2);
+      if(e){const a=g*0.9;out+=`<rect class="kl${ring===R-1||ring===R?'':' '}${cls}" pathLength="1" style="animation-delay:${dl}s" x="${x-a/2}" y="${y-a/2}" width="${a}" height="${a}" rx="${g*0.3}" transform="rotate(45 ${x} ${y})"/>`}
+      else{out+=`<circle class="kl t${cls}" pathLength="1" style="animation-delay:${dl}s" cx="${x}" cy="${y}" r="${g*0.3}"/>`}
+      out+=`<circle class="kd" cx="${x}" cy="${y}" r="${Math.max(2,g*0.07)}"/>`;
+    }
+    const o=(R+0.9)*g;
+    out+=`<rect class="kl${cls}" pathLength="1" style="animation-delay:${R*0.18}s" x="${cx-o/1.4142}" y="${cy-o/1.4142}" width="${o*1.4142}" height="${o*1.4142}" rx="${g*0.8}" transform="rotate(45 ${cx} ${cy})"/>`;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const x=cx+dx*(R+1.6)*g,y=cy+dy*(R+1.6)*g;
+      out+=`<path class="kl t${cls}" pathLength="1" style="animation-delay:${R*0.2}s" d="M${x-g*0.45} ${y} Q${x} ${y-g*0.6} ${x+g*0.45} ${y} Q${x} ${y+g*0.6} ${x-g*0.45} ${y}Z"/>`;
+    }
+    return out;
+  };
+  let first=true;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=kolam(W,H,first);first=false};
+  const ro=new ResizeObserver(draw);ro.observe(s);
+
+  /* small kolam icons for services */
+  const icon=(kind)=>{
+    const p=[];
+    if(kind===0){p.push('<rect class="kl" x="-14" y="-14" width="28" height="28" rx="8" transform="rotate(45)"/>','<circle class="kl t" r="7"/>')}
+    if(kind===1){for(const x of [-12,12])p.push(`<rect class="kl" x="${x-9}" y="-9" width="18" height="18" rx="5" transform="rotate(45 ${x} 0)"/>`);p.push('<circle class="kl t" cx="0" cy="0" r="5"/>')}
+    if(kind===2){for(const [x,y] of [[0,-12],[12,0],[0,12],[-12,0]])p.push(`<circle class="kl" cx="${x}" cy="${y}" r="8"/>`);p.push('<circle class="kl t" r="4"/>')}
+    if(kind===3){p.push('<rect class="kl" x="-20" y="-20" width="40" height="40" rx="10" transform="rotate(45)"/>','<rect class="kl t" x="-9" y="-9" width="18" height="18" rx="4" transform="rotate(45)"/>')}
+    const dots=[[0,0],[-12,0],[12,0],[0,-12],[0,12]].map(([x,y])=>`<circle class="kd" cx="${x}" cy="${y}" r="2"/>`).join('');
+    return `<svg viewBox="-30 -30 60 60" aria-hidden="true">${p.join('')}${dots}</svg>`;
+  };
+  const L=[
+    ['Translation','Tamil–English translation that keeps meaning, tone and terminology intact.',['Insurance content','Domain terminology','Political, maths and science content','Consistent glossaries across projects']],
+    ['Proofreading and editing','Clean, correct Tamil and English text.',['Grammar, spelling and accuracy','Natural phrasing and cultural fit','Editing AI-generated Tamil for coherence','Reviewing translations before delivery']],
+    ['Tamil content and script writing','Original Tamil writing that sounds natural.',['Tamil TTS scripts for voice models','Tamil prompts and reference responses','Varied, natural sentences on many topics','Tone suited to the audience']],
+    ['Transcription','Accurate Tamil and English transcripts of audio and video.',['Tamil audio and video transcription','Transcription QC for AI datasets','Transliteration checks','Guideline-based error correction']],
+    ['Subtitles','English-to-Tamil subtitles that read well on screen.',['Films, OTT, YouTube and short videos','Working in SRT files','Subtitle QC and review','Client tools and Excel workflows']]
+  ];
+  const D=[
+    ['AI evaluation and RLHF','Rating, ranking and auditing model answers.',['Side-by-side preference with rationale','Fact-checking and hallucination review','Final delivery audits, with feedback to 300+ annotators in 11 Indic languages','SFT reference responses']],
+    ['Prompt writing and AI safety','Prompts that test what a model can and cannot do.',['Safety and policy testing','Final-turn prompt writing','Image-grounded Tamil tasks','Content moderation in Tamil']],
+    ['Aptitude and reasoning AI training','Maths and logic tasks that test how models reason.',['Reasoning prompts for LLMs','Checking step-by-step working in answers','Quantitative aptitude and logical reasoning','Backed by a B.Sc. in Mathematics']],
+    ['Data analysis','Turning raw data into clear findings.',['Pivot tables, VLOOKUP and XLOOKUP','Charts and basic trend analysis','Basic statistics','Formulas and scripts that automate tasks']],
+    ['Data entry and Excel reporting','Accurate records and reports people can trust.',['Data entry with validation checks','Tracking sheets in Excel and Google Sheets','Progress and QA reports','Excel, Word and Google Sheets']],
+    ['Project coordination','Keeping data projects on time and on standard.',['Coordinating vendors and field teams','QA, data validation and SOPs','Training team members','Tracking and reporting']]
+  ];
+  const card=(off)=>([h,p,l],i)=>`<div class="sv">${icon((i+off)%4)}<h3>${h}</h3><p>${p}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  document.getElementById('svc1').innerHTML=L.map(card(0)).join('');
+  document.getElementById('svc2').innerHTML=D.map(card(1)).join('');
+
+  /* review scores */
+  const rows=d=>d.map(([k,v])=>`<div class="row"><span>${k}</span><div class="track"><div class="fill" style="--w:0%" data-w="${v*20}%"></div></div><em>${v}/5</em></div>`).join('');
+  document.getElementById('sa').innerHTML=rows([['Accuracy',2],['Helpfulness',2],['Fluency',4]]);
+  document.getElementById('sb').innerHTML=rows([['Accuracy',5],['Helpfulness',5],['Fluency',5]]);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const f of document.querySelectorAll('.fill'))f.style.setProperty('--w',f.dataset.w)}));
+
+  for(const b of document.querySelectorAll('.copy')){
+    b.addEventListener('click',async()=>{
+      const t=document.getElementById(b.dataset.c).textContent;
+      try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select to copy'}
+      setTimeout(()=>{b.textContent='Copy'},1800);
+    });
+  }
+}
+</script>
+</body>
+</html>
